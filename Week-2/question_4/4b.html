@@ -1,0 +1,103 @@
+<html>
+<head>
+    <title>4b</title>
+</head>
+<body>
+    <h2>User Registration Form</h2>
+    <form>
+        <fieldset>
+        <legend>Personal Information</legend>
+        <div>
+            <label for="fullname">Enter your Full Name</label>
+            <input type="text" id="fullname" name="fullname"
+            autocomplete="on" placeholder="Full name"
+            required aria-required="true">
+        </div><br>
+        <div>
+            <label for="email">Enter your email address</label>
+            <input type="email" id="email" name="emailaddress"
+            autocomplete="on" placeholder="example@email.com"
+            required aria-required="true">
+        </div><br>
+        <div>
+            <label for="phno">Enter your Phone Number</label>
+            <input id="phno" type="tel" name="phone"
+            autocomplete="on" pattern="[0-9]{10}"
+            placeholder="9999999999" required>
+        </div><br>
+        <div>
+            <label>Select your gender</label><br>
+            <input id="male" type="radio" name="gender" value="male" required>
+            <label for="male">Male</label>
+            <input id="female" type="radio" name="gender" value="female">
+            <label for="female">Female</label>
+            <input id="other" type="radio" name="gender" value="other">
+            <label for="other">Other</label>
+        </div><br>
+        <div>
+            <label for="Npassword">Create a password</label>
+            <input type="password" id="Npassword" name="password"
+            minlength="6" required aria-required="true">
+            <br><br>
+            <label for="Cpassword">Confirm your password</label>
+            <input type="password" id="Cpassword" name="confirmpassword"
+            minlength="6" required aria-required="true">
+        </div><br>
+        <div>
+            <label for="DOB">Enter your Date of Birth</label>
+            <input type="date" id="DOB" name="DOB" required>
+        </div><br>
+        </fieldset>
+        <br>
+        <fieldset>
+        <legend>Additional Information</legend>
+        <div>
+            <label for="skills">Select your Skills</label><br>
+            <input type="checkbox" id="html" name="skills" value="HTML">
+            <label for="html">HTML</label>
+            <input type="checkbox" id="css" name="skills" value="CSS">
+            <label for="css">CSS</label>
+            <input type="checkbox" id="js" name="skills" value="JavaScript">
+            <label for="js">JavaScript</label>
+            <input type="checkbox" id="python" name="skills" value="Python">
+            <label for="python">Python</label>
+        </div><br>
+        <div>
+            <label for="country">Select the country you are from</label>
+            <select id="country" name="country" required>
+                <option value="India" selected>India</option>
+                <option value="US">United States</option>
+                <option value="China">China</option>
+                <option value="Russia">Russia</option>
+                <option value="UK">United Kingdom</option>
+            </select>
+        </div><br>
+        <div>
+            <label for="photo">Upload your Profile Photo</label>
+            <input type="file" id="photo" name="photo" accept="image/*">
+        </div><br>
+        </fieldset>
+        <br>
+        <div>
+            <input type="checkbox" id="terms" required>
+            <label for="terms">I agree to the</label>
+            <a href="https://contentgarena-a.akamaihd.net/legal/tos/tos_th_v_en.html">
+            Terms & Conditions</a>
+        </div><br>
+        <div>
+            <button type="submit">Please Submit</button>
+            <button type="reset">Reset</button>
+        </div>
+    </form>
+    <script>
+        document.querySelector("form").addEventListener("submit", function(event) {
+            let password = document.getElementById("Npassword").value;
+            let confirmPassword = document.getElementById("Cpassword").value;
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                event.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
